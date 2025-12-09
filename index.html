@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Strategic Challenger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS Reset & Base Variables --- */
+        :root {
+            --bg-color: #0f172a; /* Deep Navy (Gaming/Night vibe) */
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --accent-primary: #38bdf8; /* Cyan */
+            --accent-secondary: #c084fc; /* Purple */
+            --gradient: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            --font-jp: 'Noto Sans JP', sans-serif;
+            --font-en: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-jp);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- Utility Classes --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-family: var(--font-en);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: inline-block;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            margin-top: 5px;
+            border-radius: 2px;
+        }
+
+        /* --- Header --- */
+        header {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-family: var(--font-en);
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        nav ul { display: flex; gap: 30px; }
+        nav a { font-size: 0.9rem; font-weight: 500; color: var(--text-sub); }
+        nav a:hover { color: var(--accent-primary); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-sub);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- About / Gakuchika Section --- */
+        .about { padding: 100px 0; }
+
+        .profile-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .profile-stats {
+            text-align: center;
+        }
+
+        /* 写真枠のCSSを削除しました (.avatar-placeholder) */
+
+        .stat-box {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            /* 写真枠削除に伴い、上部のマージンをなくして詰めるように変更 */
+            margin-top: 0;
+            text-align: left;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        .stat-label { color: var(--text-sub); }
+        .stat-value { font-weight: 700; color: var(--accent-primary); }
+
+        /* Text Content Styling */
+        /* --- 新しく追加した名前セクションのCSS --- */
+        .profile-name-section {
+            margin-bottom: 2rem;
+        }
+        .profile-name-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #fff;
+            margin-bottom: 0.2rem;
+        }
+        .profile-name-section p {
+            font-family: var(--font-en);
+            font-size: 1.1rem;
+            color: var(--accent-secondary);
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        /* --------------------------------------- */
+
+        .profile-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+        
+        .profile-text h3 span {
+            color: var(--accent-secondary);
+        }
+
+        .story-block {
+            margin-bottom: 25px;
+        }
+
+        .story-block h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .story-block h4::before {
+            content: '►';
+            color: var(--accent-primary);
+            font-size: 0.8rem;
+        }
+
+        .highlight {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-primary);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            color: var(--text-sub);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .profile-card { grid-template-columns: 1fr; }
+            .profile-stats { border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 30px; margin-bottom: 30px;}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">PORTFOLIO</div>
+            <nav>
+                <ul>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Works</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div>
+                <h1>Play Hard,<br><span>Think Harder.</span></h1>
+                <p>楽しむために、本気で勝つ。<br>論理と熱量で「メタ」を攻略する大学生。</p>
+            </div>
+        </section>
+
+        <section class="about">
+            <h2 class="section-title">PLAYER PROFILE</h2>
+            
+            <div class="profile-card">
+                <div class="profile-stats">
+                    <div class="stat-box">
+                        <div class="stat-row">
+                            <span class="stat-label">Role</span>
+                            <span class="stat-value">IGL / Strategist</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Analysis</span>
+                            <span class="stat-value">S+</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Leadership</span>
+                            <span class="stat-value">A</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Grit</span>
+                            <span class="stat-value">S</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-text">
+                    <div class="profile-name-section">
+                        <h1>増田 楽人</h1>
+                        <p>Gakuto Masuda</p>
+                    </div>
+                    <h3>「フィジカル差」という無理ゲーを、<br><span>理論と戦略（メタ）</span>で攻略しました。</h3>
+                    
+                    <div class="story-block">
+                        <h4>ミッション：格上プレイヤーへの挑戦</h4>
+                        <p>
+                            高校時代は生徒会副会長・囲碁将棋部部長・学級委員長という複数のリーダーロール（IGL）を担当しながら、学外では社会人1部リーグのアイスホッケーチームに所属。「大人との圧倒的な体格差」という不利なステータスに対し、真正面から挑みました。
+                        </p>
+                    </div>
+
+                    <div class="story-block">
+                        <h4>戦略：感覚派から理論派への転向</h4>
+                        <p>
+                            単なる練習量（プレイ時間）の増加では勝てないと判断し、<span class="highlight">「人体の構造」と「重心移動メカニズム」の独自研究</span>を開始。エイムを合わせるように精密に体の使い方を分析し、必要な筋トレと持久走を戦略的に実装しました。
+                        </p>
+                    </div>
+
+                    <div class="story-block">
+                        <h4>リザルト：準優勝と個人の成長</h4>
+                        <p>
+                            泥臭い試行錯誤を繰り返した結果、チームは準優勝を達成。個人でも約110名中44位というスコアを残しました。この経験で得たのは、どんな無理ゲーな状況でも「分析」と「熱量」で突破する力です。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 My Portfolio. Designed with Vspo Spirit.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
